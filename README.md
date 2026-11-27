@@ -3,34 +3,27 @@
 
 ## Yellow Tail Tech | Infrastructure Operations
 
-Welcome to Bash to the Future, a hands-on workshop designed to help you develop practical Linux automation, version control, and AI-assisted scripting skills.
+Welcome to Bash to the Future, a project-based workshop that teaches Bash scripting through Linux user administration and employee offboarding automation. Students build practical scripts incrementally, test them in a RHEL-compatible Linux lab, and use Git, GitHub, and Copilot to support—not replace—their Bash learning.
 
 
 ## Workshop Mission
 
-Our goal is not simply to teach you Bash commands.
+The primary objective is to teach you to design, write, test, and explain Bash scripts for Linux user administration, culminating in `poofuser.sh`, an employee offboarding automation tool.
 
-Our goal is to teach you how to think, troubleshoot, automate, and collaborate like a Linux System Administrator.
-
-You will work with realistic infrastructure scenarios, develop automation scripts, manage your code with Git, and use GitHub Copilot as a learning assistant.
+You will learn through a sequence of practical scripting exercises and a final project. Git and GitHub provide version control and collaboration; Copilot is an optional learning assistant. Neither substitutes for understanding, writing, testing, and explaining your Bash code.
 
 ## Learning Objectives
 
 By the end of this workshop, you should be able to:
 
-- Write and execute Bash scripts.
-- Understand variables and user input.
-- Use conditional statements and test operators.
-- Work with loops and functions.
-- Understand exit codes and error handling.
-- Process command-line arguments.
-- Automate Linux user management.
-- Collect and analyze system information.
-- Troubleshoot and validate Bash scripts.
-- Manage source code using Git.
-- Work with GitHub repositories.
-- Create branches and pull requests.
-- Use AI to understand, review, and troubleshoot code.
+- Write, explain, troubleshoot, and validate Bash scripts for Linux administration.
+- Use variables, quoting, conditionals, test operators, functions, loops, and command-line argument parsing.
+- Reason about exit statuses, standard streams, redirection, pipes, validation, and error handling.
+- Inspect Linux user and account information and safely automate account administration.
+- Protect system and service accounts and apply least privilege to destructive operations.
+- Develop and test `poofuser.sh` for employee offboarding, including dry-run and archive verification.
+- Use Git branches, commits, and merges, and collaborate through GitHub pull requests.
+- Use Copilot thoughtfully as optional support while retaining ownership of the code.
 
 ## Technology Stack
 
@@ -41,13 +34,13 @@ By the end of this workshop, you should be able to:
 | Git | Version control |
 | GitHub | Source code management and collaboration |
 | Visual Studio Code | Code development |
-| GitHub Copilot | AI-assisted learning |
+| GitHub Copilot Free | Optional AI-assisted learning |
 | OpenSSH | Remote Linux access |
 | ShellCheck | Bash script analysis |
 
 ## Getting Started
 
-Complete the environment setup before starting the workshop.
+Students must configure both their personal computer and their assigned Linux lab environment. Complete both setups before starting the workshop.
 
 ### macOS Users
 
@@ -61,14 +54,20 @@ Follow the [Windows Setup Guide](00-getting-started/windows/README.md).
 
 Review the [Getting Started Guide](00-getting-started/README.md).
 
-You will need:
+Complete these setup guides:
+
+- Personal computer: [general software checklist](00-getting-started/software-checklist.md), plus the matching [macOS](00-getting-started/macos/README.md) or [Windows](00-getting-started/windows/README.md) instructions above.
+- Linux lab: [Linux lab setup guide](00-getting-started/linux/README.md) and [Linux software checklist](00-getting-started/linux/software-checklist.md).
+
+Required classroom setup:
 
 - A GitHub account.
 - Git installed on your computer.
 - Visual Studio Code.
-- GitHub Copilot Free.
 - Access to a Linux training environment.
 - An SSH client.
+
+GitHub Copilot Free is optional. It can support explanations and review, but all required classroom learning and assessments center on Bash scripting.
 
 ## Course Navigation
 
@@ -84,65 +83,92 @@ You will need:
 | [07 - Final Project](07-final-project/) | Build an employee offboarding automation tool |
 | [08 - AI-Assisted Scripting](08-ai-assisted-scripting/) | Learn to work with GitHub Copilot |
 
-## Workshop Sessions
+## Project-Based Workshop Sessions
+
+Each session builds practical Bash skills toward the final offboarding project. The named script exercises are required classroom work. Optional independent learning may extend or personalize practice, but does not replace required exercises or the final project.
 
 ### Session 1 - Bash and Git Fundamentals
 
-- Understanding Bash and shell scripting
-- Git and GitHub fundamentals
+Required classroom material:
+
+- Bash script structure, pseudocode, shebangs, and executable permissions
+- Variables, secure quoting, and conditionals
+- String, numeric, and file test operators
+- Exit statuses and their role in script success and failure
+- Standard input (stdin), standard output (stdout), and standard error (stderr)
+- File descriptors 0 (stdin), 1 (stdout), and 2 (stderr)
+- Pipes and redirection
+- Git fundamentals: `clone`, `status`, `add`, `commit`, `push`, and `pull`
 - Development environment validation
-- Creating your first Bash script
-- Variables and user input
-- Conditional statements
-- Test operators
+- Practical exercise: `file_processor.sh`
 
 ### Session 2 - Building Smarter Bash Scripts
 
-- Exit codes
-- Standard input, output, and error
-- Functions
-- Loops
-- Command-line arguments
-- Git branches
-- AI-assisted troubleshooting
+Required classroom material:
+
+- Functions, global and local variables, and usage functions
+- Root privilege verification and UID validation
+- Positional parameters, `case` statements, `getopts`, `OPTIND`, arithmetic expansion, and `shift`
+- Loops for processing repeated input
+- Git branches and merging
+- Practical exercise: `process_args.sh`
 
 ### Session 3 - Linux User Administration and Automation
 
-- Linux user and group management
-- Positional parameters
-- Command-line options with getopts
-- Data extraction
-- File archives and backups
-- Script validation
-- GitHub pull requests
+Required classroom material:
+
+- Linux account data in `/etc/passwd`; account inspection with `id` and `getent`
+- Data extraction with `cut` and command substitution
+- Directory validation and creation with `mkdir`
+- File archiving with `tar` and `gzip`
+- Account aging with `chage` and account removal with `userdel`
+- Error handling and script validation
+- GitHub pull requests as a review and collaboration workflow
+- Practical exercise: `user_info.sh`
 
 ### Session 4 - Final Automation Project
 
-- Employee offboarding automation
-- Input validation
-- Account protection
-- Error handling
-- Script testing
-- Security review
-- Project documentation
+Required classroom material:
+
+- Combine concepts from the previous sessions to design, implement, and test `poofuser.sh`.
+- Review account safety, destructive actions, archive integrity, dry-run behavior, and meaningful exit statuses.
+- Validate Bash syntax, run ShellCheck, and perform functional tests before accepting project work.
+
+Required `poofuser.sh` behavior:
+
+- Expire the account by default; delete it only when `-d` is requested.
+- Remove the home directory only when `-r` is supplied together with `-d`.
+- Support home-directory archiving with `-a`.
+- When `-a` is requested for a user, create and verify that user's
+  archive before performing any account modification or deletion for
+  that user. If archive creation or verification fails, report the
+  error and do not modify that user's account.
+- Accept multiple usernames and validate each account.
+- Verify root privileges and protect system and service accounts.
+- Verify an archive before any destructive account operation.
+- Provide meaningful exit statuses and correctly use standard output and standard error.
+- Quote variable expansions, support dry-run operation, pass `bash -n` and ShellCheck, and pass functional tests.
+
+Optional independent learning:
+
+- Explore additional safe test cases, improve documentation, or investigate alternative Bash approaches.
+- Use Copilot for explanations or review if desired; verify every suggestion and be prepared to explain the final script.
 
 ## How to Use This Repository
 
-For each lesson:
+For each required classroom activity:
 
-1. Read the technical explanation.
-2. Understand why the concept matters.
-3. Review the demonstration.
-4. Execute the commands.
-5. Complete the associated lab.
-6. Attempt the independent exercise.
-7. Validate your work.
-8. Commit your changes.
-9. Explain what you learned.
+1. Start with the administration scenario and identify the Bash problem to solve.
+2. Read the concept explanation and consider why it matters to a Linux System Administrator.
+3. Predict the demonstration's behavior before running it.
+4. Build and test the required exercise or project incrementally in the Linux lab.
+5. Validate behavior, review errors, and explain your decisions.
+6. Use Git to checkpoint work and GitHub workflows to collaborate when required.
+7. Attempt optional independent learning only after required classroom work is complete.
 
 ## AI-Assisted Learning
 
-GitHub Copilot is your learning assistant, not your replacement.
+GitHub Copilot is optional. It can support Bash learning, but it is not a substitute for instruction, hands-on scripting, or student reasoning.
 
 Use AI to:
 
@@ -172,17 +198,21 @@ Throughout this workshop:
 
 ## Final Capstone Project
 
-You will develop a Bash automation tool that supports employee offboarding.
+The final project is `poofuser.sh`, a Bash employee offboarding tool. It must:
 
-Your script will demonstrate your ability to:
-
-- Validate user accounts.
-- Protect system accounts.
-- Disable access.
-- Archive user data.
-- Process command-line options.
-- Handle errors.
-- Document and test your code.
+- Expire accounts by default; delete accounts only with `-d`.
+- Remove a home directory only when `-r` is used together with `-d`.
+- Support home-directory archiving with `-a`.
+- When `-a` is requested for a user, create and verify that user's
+  archive before performing any account modification or deletion for
+  that user. If archive creation or verification fails, report the
+  error and do not modify that user's account.
+- Accept multiple usernames and validate account existence.
+- Verify root privileges and protect system and service accounts.
+- Verify archives before destructive operations.
+- Provide meaningful exit statuses and correctly use standard output and standard error.
+- Quote variable expansions and support dry-run operation.
+- Pass Bash syntax validation, ShellCheck, and functional testing.
 
 ## Workshop Philosophy
 
