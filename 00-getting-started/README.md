@@ -2,7 +2,7 @@
 
 Welcome to Yellow Tail Tech's Bash to the Future workshop. This section prepares your personal computer and your assigned RHEL-compatible Linux lab server. You need both environments: edit and manage course files on your computer, then connect to Linux to run and test scripts.
 
-The workshop meets December 1, 3, 8, and 10, 2026, from 7:00 PM to 9:00 PM Eastern Time. Complete onboarding before the first session and contact the instructor promptly if lab access is missing.
+Complete onboarding before your first session and contact the instructor promptly if lab access is missing.
 
 ## Learning objectives
 

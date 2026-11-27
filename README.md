@@ -84,11 +84,9 @@ You will need:
 | [07 - Final Project](07-final-project/) | Build an employee offboarding automation tool |
 | [08 - AI-Assisted Scripting](08-ai-assisted-scripting/) | Learn to work with GitHub Copilot |
 
-## Workshop Schedule
+## Workshop Sessions
 
-### Session 1 - December 1
-
-Bash and Git Fundamentals
+### Session 1 - Bash and Git Fundamentals
 
 - Understanding Bash and shell scripting
 - Git and GitHub fundamentals
@@ -98,9 +96,7 @@ Bash and Git Fundamentals
 - Conditional statements
 - Test operators
 
-### Session 2 - December 3
-
-Building Smarter Scripts
+### Session 2 - Building Smarter Bash Scripts
 
 - Exit codes
 - Standard input, output, and error
@@ -110,9 +106,7 @@ Building Smarter Scripts
 - Git branches
 - AI-assisted troubleshooting
 
-### Session 3 - December 8
-
-Linux Administration and Automation
+### Session 3 - Linux User Administration and Automation
 
 - Linux user and group management
 - Positional parameters
@@ -122,9 +116,7 @@ Linux Administration and Automation
 - Script validation
 - GitHub pull requests
 
-### Session 4 - December 10
-
-Final Automation Project
+### Session 4 - Final Automation Project
 
 - Employee offboarding automation
 - Input validation
@@ -206,4 +198,4 @@ Document what you build.
 
 Developed for Yellow Tail Tech students preparing for careers in Linux System Administration, Infrastructure Operations, and IT Automation.
 
-Bash to the Future | Yellow Tail Tech | 2026
+Bash to the Future | Yellow Tail Tech
