@@ -203,6 +203,44 @@ When creating workshop materials:
   testing requirements.
 - Do not add cohort-specific dates or scheduled times.
 
+## Reusable Lesson Development Standard
+
+Every student-facing lesson must include the following, adapted to the
+topic and its place in the curriculum:
+
+1. **Introduction** to the topic and its scope.
+2. **Learning objectives** stated as outcomes students can demonstrate.
+3. **Why the topic matters** to a Linux System Administrator.
+4. **Real-world Linux administration scenario** that motivates the topic.
+5. **Detailed technical explanation** of the relevant concepts.
+6. **Syntax breakdown** for the syntax used in the lesson.
+7. **Explanation of every command, option, argument, operator, and
+   special variable** introduced, including its purpose and practical
+   effect.
+8. **Practical examples** that are safe and appropriate for beginners.
+9. **Expected output**, with environment-dependent values identified.
+10. **Live demonstrations** students can follow during class.
+11. **Common mistakes** and why they occur.
+12. **Troubleshooting scenarios** with actionable diagnostic steps.
+13. **Student exercise** with clear requirements and hints.
+14. **Validation instructions** students can run and understand.
+15. **Acceptance criteria** that make completion observable.
+16. **Knowledge check** to reinforce the concepts.
+17. **Copilot learning prompts** that help students reason and learn.
+18. **Git checkpoint** that supports the exercise workflow.
+19. **Connection to `poofuser.sh`**, explaining how the concept
+    contributes to the final project.
+20. **Lesson summary** that reinforces key takeaways.
+
+Clearly separate required classroom activities and content from optional
+independent study. Do not provide a complete exercise solution in
+student-facing examples, hints, or prompts. Do not introduce syntax
+without explaining it. Avoid duplicating complete explanations from
+earlier lessons: use a short reminder and a relative link to the earlier
+lesson when it is sufficient. Keep terminology, exercise paths, and
+curriculum sequence consistent with the master curriculum and the
+existing onboarding materials.
+
 Do not overwrite existing course materials without approval.
 
 ## Core Principle
