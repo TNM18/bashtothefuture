@@ -17,25 +17,25 @@ Use the [macOS](../macos/bash-installation.md) or [Windows](../windows/bash-inst
 - [ ] Install the CLI using the appropriate platform guide/package manager.
 - [ ] Reopen the terminal after installation.
 - [ ] Verify `shellcheck --version`.
-- [ ] Run it against a Bash file.
+- [ ] Run it against the existing workshop example file.
 
 ## Step-by-step instructions
 
-From the folder containing a script, run:
+From the repository root, analyze the existing environment-check example:
 
 ```sh
-shellcheck my_script.sh
+shellcheck 00-getting-started/common/my_environment.sh
 ```
 
-`shellcheck` invokes the analyzer; `my_script.sh` is the input filename (replace with your file). With no reported diagnostics, the script passed the checks enabled by that version. A diagnostic includes a code such as `SC####`, a line number, and an explanation.
+`shellcheck` invokes the analyzer; the path names an existing workshop file. With no reported diagnostics, the file passed the checks enabled by that version. A diagnostic includes a code such as `SC####`, a line number, and an explanation.
 
 For an explicit Bash dialect, use:
 
 ```sh
-shellcheck --shell=bash my_script.sh
+shellcheck --shell=bash 00-getting-started/common/my_environment.sh
 ```
 
-`--shell=bash` selects Bash syntax/semantics instead of guessing from the script. It does not execute the script. Resolve warnings by understanding the suggested correction, then run relevant tests.
+`--shell=bash` selects Bash syntax/semantics instead of guessing from the file. ShellCheck analyzes but does not execute it. Review findings; students learn to test their own scripts during the Bash lessons.
 
 ## Detailed command explanations
 
@@ -59,7 +59,7 @@ shellcheck --shell=bash 00-getting-started/common/my_environment.sh
 
 - `command not found`: installation or PATH not refreshed; reopen the correct terminal.
 - `SC####` about CRLF or unexpected characters: convert the script to LF.
-- Script passes ShellCheck but fails at runtime: analyzer is not a runtime test; execute safely on the Linux lab.
+- A file passes ShellCheck but later fails at runtime: static analysis is not a runtime test. Runtime testing is introduced during the Bash lessons.
 
 ## Troubleshooting
 

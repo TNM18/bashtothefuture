@@ -69,7 +69,7 @@ bash 00-getting-started/linux/validate_linux.sh
 - Version command not found: use the correct platform guide and reopen terminal.
 - `code` or `code.exe` not found: run the VS Code **install command in PATH** action on macOS, or repair VS Code with **Add to PATH** on Windows; open a new terminal and verify with `command -v code` (macOS/Git Bash) or `where.exe code` (PowerShell).
 - `git` not found: install Git using the platform guide, then reopen the terminal; use `command -v git` in Bash or `where.exe git` in PowerShell to inspect PATH resolution.
-- Windows shell script reports `^M`, `bad interpreter`, or broad line-ending diffs: save `.sh` files with LF in VS Code, check repository `.gitattributes`, and review `git diff` before staging.
+- Windows shell script reports `^M`, `bad interpreter`, or broad line-ending diffs: save `.sh` files with LF in VS Code, check repository `.gitattributes`, and review the reported file changes.
 - `Permission denied (publickey)`: troubleshoot GitHub or lab SSH separately.
 - Validator says unsupported OS: confirm you are on the assigned RHEL 9-compatible lab.
 - No sudo privileges: report to lab administrator; do not attempt privilege escalation.

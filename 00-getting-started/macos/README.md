@@ -6,7 +6,7 @@ Prepare a Mac for Bash to the Future: install Homebrew, Git, Visual Studio Code,
 
 ## Why this matters
 
-Your Mac is the editing and Git workstation. The RHEL-compatible lab remains the place to run and validate Linux-specific course scripts.
+Your Mac is the primary development environment. The RHEL-compatible lab is the primary environment for validating and executing course scripts after the lessons introduce those activities.
 
 ## Prerequisites
 
@@ -19,11 +19,11 @@ An administrator-capable Mac, internet access, and a GitHub account. Know whethe
 - [ ] Follow [modern Bash setup](bash-installation.md).
 - [ ] Follow [OpenSSH and key setup](ssh-configuration.md).
 - [ ] Install and verify [ShellCheck](../common/shellcheck-setup.md).
-- [ ] Complete [GitHub authentication](../common/github-authentication.md), [Copilot setup](../common/copilot-setup.md), and [environment validation](../common/environment-validation.md).
+- [ ] Follow the [mandatory onboarding sequence](../README.md): Git configuration, GitHub account and SSH, repository fork/clone, VS Code configuration, required Copilot Free setup, Linux lab setup, then final readiness validation.
 
 ## Step-by-step instructions
 
-Complete those guides in order. Open Terminal from Applications → Utilities or Spotlight. Commands in the macOS guides are for the built-in Terminal (zsh is normally the interactive default); scripts with `#!/usr/bin/env bash` use Bash when executed.
+Complete the software guides first, then follow the numbered [onboarding sequence](../README.md). Open Terminal from Applications → Utilities or Spotlight. Commands in the macOS guides are for the built-in Terminal (zsh is normally the interactive default); choose Bash for Bash commands and VS Code's integrated terminal. Scripts with `#!/usr/bin/env bash` use Bash from PATH when executed.
 
 ## Detailed command explanations
 
@@ -31,7 +31,7 @@ Homebrew is a package manager for macOS. Apple silicon normally uses `/opt/homeb
 
 ## Practical scenarios and expected output
 
-Use VS Code to edit a `.sh` file, Git to commit it, and SSH to connect to the Linux lab. `bash --version` might still show 3.2 because `/bin/bash` is selected; use `brew --prefix bash` and the Homebrew Bash path to verify modern Bash.
+Complete the environment checks without creating or running a student script. `bash --version` might still show 3.2 because `/bin/bash` is selected; use `brew --prefix bash` and the Homebrew Bash path to verify modern Bash.
 
 ## Verification procedures
 
@@ -52,7 +52,7 @@ Follow the platform-specific guide first. Homebrew paths depend on CPU architect
 
 - [ ] Homebrew, Git, VS Code, modern Bash, OpenSSH, and ShellCheck are available.
 - [ ] `code` launches VS Code from Terminal.
-- [ ] GitHub SSH succeeds.
+- [ ] The remaining onboarding sequence and final student readiness checklist are complete.
 - [ ] Linux lab connectivity is verified separately.
 
 ## Knowledge check

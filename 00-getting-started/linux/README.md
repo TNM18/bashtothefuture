@@ -17,6 +17,8 @@ An assigned lab account and server details from the instructor. These instructio
 - [ ] Follow the [Linux software checklist](software-checklist.md).
 - [ ] Identify the OS with the [software installation guide](software-installation.md).
 - [ ] Verify SSH configuration and access using [Linux SSH setup](ssh-configuration.md).
+- [ ] Configure Linux Git identity and GitHub SSH using [Linux SSH setup](ssh-configuration.md).
+- [ ] Clone your personal fork and verify both remotes using the [repository setup guide](../common/repository-setup.md).
 - [ ] Run [environment validation](environment-validation.md) and [the validator](validate_linux.sh).
 - [ ] Confirm missing required items with the lab administrator.
 
@@ -24,9 +26,12 @@ An assigned lab account and server details from the instructor. These instructio
 
 1. Connect from macOS Terminal, Windows PowerShell, or Git Bash using the instructor's SSH details.
 2. On the remote server, run `cat /etc/os-release` and confirm RHEL 9, Rocky Linux 9, or AlmaLinux 9.
-3. Check installed package state using `rpm -q`.
-4. Run `bash 00-getting-started/linux/validate_linux.sh` from the repository root.
-5. Ask the administrator to install missing required components. Never modify managed server settings.
+3. Check Bash, Git, and ShellCheck using the [Linux readiness checklist](software-checklist.md); ask the administrator about missing required tools.
+4. Configure Git identity on the Linux account and generate a new Linux-only SSH key. Register only its public key with GitHub, as described in [Linux SSH setup](ssh-configuration.md).
+5. From Linux, verify GitHub SSH, clone your existing personal fork, add the instructor repository as `upstream`, and verify both remote URLs using the [repository setup guide](../common/repository-setup.md).
+6. Run `bash 00-getting-started/linux/validate_linux.sh` from the repository root and ask the administrator to resolve required failures. Never modify managed server settings.
+
+Do not install Visual Studio Code or GitHub Copilot on the Linux server. Never copy a private SSH key from your personal computer to the lab or between any systems.
 
 ## Detailed command explanations
 
@@ -38,7 +43,7 @@ On an assigned supported server, `/etc/os-release` identifies its distribution a
 
 ## Verification procedures
 
-Run `bash --version`, `git --version`, `ssh -V`, `shellcheck --version`, `id`, and `sudo -l`. Run the validator and keep its summary for instructor support.
+Run `bash --version`, `git --version`, `ssh -V`, `shellcheck --version`, `git config --get user.name`, `git config --get user.email`, `id`, and `sudo -l`. Verify repository status and remotes using the [repository setup guide](../common/repository-setup.md). Run the environment validator and keep its summary for instructor support.
 
 ## Common errors
 
@@ -56,6 +61,9 @@ Confirm the remote host with `hostname` and `/etc/os-release`. Contact the lab a
 - [ ] Server is RHEL 9, Rocky Linux 9, or AlmaLinux 9.
 - [ ] SSH connection works and remote identity is verified.
 - [ ] Required commands and packages pass validation.
+- [ ] Linux Git identity is configured; GitHub authentication uses a separate Linux-generated key.
+- [ ] The Linux clone is my personal fork with correct `origin` and instructor `upstream` URLs.
+- [ ] VS Code and Copilot are not required on the lab server.
 - [ ] Sudo access is verified if assigned.
 - [ ] Optional misses are understood and escalated if needed for a specific exercise.
 

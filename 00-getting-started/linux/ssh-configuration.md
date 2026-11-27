@@ -1,12 +1,12 @@
-# Linux OpenSSH and Student Account
+# Linux SSH Access and GitHub Authentication
 
 ## Introduction and learning objectives
 
-Verify OpenSSH client/server roles, establish a student SSH connection, check the Linux account and sudo privileges, and understand when to contact the administrator.
+Connect to the assigned Linux lab, verify the student account, then configure a Linux-specific SSH key for GitHub and clone the student's existing workshop fork.
 
 ## Why this matters
 
-OpenSSH is the secure path into the lab. Students need a working client and account; they generally do not need to operate an SSH server.
+OpenSSH is the secure path into the lab and to GitHub. Each computer needs its own private key; a key created on your personal computer must never be copied to the Linux lab.
 
 ## Prerequisites
 
@@ -19,6 +19,10 @@ Lab hostname, username, port if nonstandard, and authentication instructions fro
 - [ ] Verify remote user and host.
 - [ ] Check assigned sudo privilege with `sudo -l`.
 - [ ] Ask administrator about missing server service or account privileges.
+- [ ] Configure Git author name and email on the Linux account.
+- [ ] Generate a new passphrase-protected SSH key on Linux and register only the public key with GitHub.
+- [ ] Verify GitHub SSH authentication from Linux.
+- [ ] Clone the existing personal fork on Linux and verify `origin` and `upstream`.
 
 ## Step-by-step instructions
 
@@ -62,6 +66,78 @@ Successful connection displays a remote shell. `whoami` returns the assigned use
 
 Run `ssh -V` locally and remotely if available, `rpm -q openssh-clients` on Linux, and the `whoami`, `hostname`, `id`, and `sudo -l` checks. Test GitHub SSH separately.
 
+## Configure Linux Git identity and GitHub SSH
+
+These steps run **in the assigned Linux account**, not on the personal computer. Use your chosen commit author name and email; they do not authenticate you to GitHub.
+
+Set Git identity:
+
+```bash
+git config --global user.name "Example Student"
+git config --global user.email "student@example.com"
+git config --get user.name
+git config --get user.email
+```
+
+`git config` reads or writes Git settings. `--global` saves a setting for your Linux account; `user.name` and `user.email` are the setting names; quoted values are examples to replace. `--get` prints the configured value. Expected output is the name and email you selected.
+
+Generate a **new key on the Linux server**:
+
+```bash
+mkdir -p ~/.ssh
+ssh-keygen -t ed25519 -C "student-linux@example.com" -f ~/.ssh/id_ed25519_github_lab
+```
+
+`mkdir -p` creates the SSH directory if needed. `ssh-keygen` creates the key pair; `-t ed25519` selects the key type, `-C` adds a descriptive comment (replace the example email), and `-f` chooses the output filename. Enter a strong passphrase when prompted. The private key is `~/.ssh/id_ed25519_github_lab`; the public key has the `.pub` suffix. Keep the private key on this Linux account.
+
+Display only the public key:
+
+```bash
+cat ~/.ssh/id_ed25519_github_lab.pub
+```
+
+`cat` prints the named file. Copy only this public-key line and add it in GitHub **Settings → SSH and GPG keys → New SSH key** using a title such as `Workshop Linux lab`. Never copy the private key, and never copy any private key from another computer. If the lab account is shared or you cannot keep the private key secure, stop and ask the instructor for the approved authentication arrangement.
+
+Start an SSH agent in the current terminal and load this key:
+
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519_github_lab
+ssh-add -l
+```
+
+`ssh-agent -s` starts the agent and prints shell setup commands; `$(...)` captures that output and `eval` applies it to the current Bash session. `ssh-add` loads the specified private key into the agent; `-l` lists loaded key fingerprints, not private-key contents. The agent may need to be started again in a later terminal session.
+
+Use an available text editor to create or open `~/.ssh/config`. Add the following host entry without removing unrelated configuration:
+
+```sshconfig
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_github_lab
+    IdentitiesOnly yes
+```
+
+`Host` starts a matching-host rule; `HostName` is the server name; `User` is GitHub's SSH account; `IdentityFile` selects the Linux-generated key; `IdentitiesOnly yes` tells SSH to use the configured identity instead of trying unrelated keys. If the file contains other entries, preserve them. Restrict its permissions:
+
+```bash
+chmod 600 ~/.ssh/config
+```
+
+`chmod` changes file permissions; `600` grants read/write access to the owner and no access to other users. This applies only to your own SSH configuration file.
+
+Test GitHub authentication from Linux:
+
+```bash
+ssh -T git@github.com
+```
+
+`ssh` starts the client; `-T` requests no interactive terminal; `git@github.com` is GitHub's SSH account and host. Expected: an authentication greeting identifying your GitHub account and indicating shell access is unavailable.
+
+## Clone and update the Linux repository
+
+After GitHub authentication succeeds from Linux, use the [repository setup guide](../common/repository-setup.md) to clone your existing personal fork, add the instructor repository as `upstream`, and verify remotes. This is repository configuration only; students practice sharing and testing Bash changes during the lessons. Do not duplicate the personal-computer private key on Linux. If the repository directory already exists, inspect its status and remotes rather than cloning over it.
+
 ## Common errors
 
 - DNS/hostname resolution fails: verify exact hostname and network/VPN.
@@ -78,6 +154,9 @@ Confirm spelling, account, port, and approved VPN. Contact administrator for ser
 - [ ] Student can connect to the assigned host.
 - [ ] Remote account and OS are verified.
 - [ ] Sudo privileges are understood and reported if missing.
+- [ ] Linux Git identity is configured and a Linux-generated GitHub key authenticates successfully.
+- [ ] The student's fork is cloned and remote URLs are correct using the [repository setup guide](../common/repository-setup.md).
+- [ ] No student-created Bash script was required as part of Linux SSH onboarding.
 - [ ] No server security configuration was changed.
 
 ## Knowledge check

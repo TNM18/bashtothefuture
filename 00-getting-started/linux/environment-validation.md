@@ -19,8 +19,35 @@ SSH into the assigned RHEL-compatible Linux 9 server. Check out or otherwise obt
 - [ ] Review PASS, FAIL, and SKIP results.
 - [ ] Ask the administrator to remediate required failures.
 - [ ] Rerun after changes are confirmed.
+- [ ] Configure Linux Git identity, authenticate to GitHub with the Linux-specific key, and verify fork remotes.
 
 ## Step-by-step instructions
+
+Before running the validator, verify the Linux account and required tools:
+
+```bash
+whoami
+hostname
+bash --version
+git --version
+shellcheck --version
+git config --get user.name
+git config --get user.email
+ssh -T git@github.com
+```
+
+`whoami` and `hostname` identify the account and host. The version commands should print installed versions. The Git config commands should print your chosen identity. The GitHub SSH test should greet your account and state that interactive shell access is unavailable. Use a Linux-specific key generated on this account; never copy your personal computer's private key here. Follow [Linux SSH setup](ssh-configuration.md) for key creation and the personal-fork clone.
+
+From the Linux clone, verify repository status and remotes:
+
+```bash
+cd bashtothefuture
+git status
+git remote -v
+git branch --show-current
+```
+
+`cd` changes the working directory to the Linux clone. The Git commands report local state, remote URLs, and the checked-out branch. Expected: `origin` points to your personal fork and `upstream` to `git@github.com:stratoma/bashtothefuture.git`; the current branch is the one used by your personal-computer clone. These commands inspect configuration; they do not upload or integrate changes.
 
 From the workshop repository root on the **Linux lab**, run:
 
@@ -41,6 +68,8 @@ printf 'Validator exit code: %s\n' "$?"
 ## Detailed command explanations
 
 Required components include supported OS, Bash, Git, OpenSSH client, ShellCheck, and core command-line utilities. The validator checks required packages and commands separately. Optional utilities include server-only SSH service and convenience tools. Package names and command names may differ.
+
+GitHub SSH authentication from a personal computer does not verify the separate key created on Linux. Git identity is also configured separately for each OS account.
 
 ## Practical scenarios and expected output
 
@@ -67,6 +96,9 @@ Rerun using `bash -x` only for local debugging after considering that tracing pr
 - [ ] Each required check is PASS, or its remediation has been sent to the administrator.
 - [ ] Optional SKIPs are identified as non-blocking.
 - [ ] Exit code matches the final readiness status.
+- [ ] Bash, Git, ShellCheck, Linux Git identity, GitHub authentication, and fork remotes are verified on the Linux account.
+- [ ] Personal-fork `origin` and instructor `upstream` remotes are configured and verified.
+- [ ] No student-created Bash script was required to validate the environment.
 
 ## Knowledge check
 

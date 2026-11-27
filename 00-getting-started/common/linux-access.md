@@ -6,7 +6,7 @@ Connect from your macOS or Windows computer to the assigned RHEL-compatible Linu
 
 ## Why this matters
 
-The lab provides the Linux environment used by the workshop. Connecting with SSH lets you execute scripts on Linux without installing Linux on your personal computer.
+The lab provides the Linux environment used by the workshop. Connecting with SSH lets you work on Linux without installing Linux on your personal computer. Script execution and testing are introduced during the Bash lessons, not onboarding.
 
 ## Prerequisites
 
@@ -16,8 +16,9 @@ Ask the instructor for the exact hostname, username, port if nonstandard, networ
 
 - [ ] Record the assigned hostname and username privately.
 - [ ] Obtain lab access through the instructor/administrator.
-- [ ] Test GitHub SSH separately from lab SSH.
+- [ ] Test the personal-computer-to-Linux login separately from Linux-to-GitHub SSH authentication.
 - [ ] Connect to the assigned lab host and verify the remote OS.
+- [ ] Follow [Linux SSH setup](../linux/ssh-configuration.md) to create a separate GitHub key on Linux and clone your personal fork.
 
 ## Step-by-step instructions
 
@@ -42,7 +43,7 @@ pwd
 
 ## Detailed command explanations
 
-SSH encrypts traffic and authenticates the server and user. A lab key is distinct from your GitHub key unless the administrator explicitly directs otherwise; generate keys per system and never send a private key. `sudo -l` displays commands your account is authorized to run with sudo; it does not grant privileges.
+SSH encrypts traffic and authenticates the server and user. There are two directions to distinguish: your personal computer uses its own credentials to log in to the lab; separately, the Linux account uses a key generated on Linux to authenticate outbound GitHub access. Never copy a private key between machines. If the lab requires a public key to authorize your personal-computer login, provide only that public key using the instructor's approved process. `sudo -l` displays commands your account is authorized to run with sudo; it does not grant privileges.
 
 ## Practical scenarios and expected output
 
@@ -50,7 +51,7 @@ A successful login presents a shell prompt. `cat /etc/os-release` should identif
 
 ## Verification procedures
 
-Check `whoami`, `hostname`, `/etc/os-release`, `bash --version`, and `git --version` on the remote host. See the [Linux environment validator](../linux/environment-validation.md).
+Check `whoami`, `hostname`, `/etc/os-release`, `bash --version`, and `git --version` on the remote host. Then follow [Linux SSH setup](../linux/ssh-configuration.md) for GitHub authentication and repository access, and see the [Linux environment validator](../linux/environment-validation.md).
 
 ## Common errors
 

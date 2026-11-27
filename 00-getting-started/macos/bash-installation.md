@@ -17,7 +17,7 @@ Complete [Homebrew setup](git-installation.md), then open macOS Terminal. Apple 
 - [ ] Install Bash through Homebrew.
 - [ ] Identify the installed Homebrew Bash path.
 - [ ] Compare it with `/bin/bash`.
-- [ ] Run a script explicitly with modern Bash.
+- [ ] Verify the installed Bash versions without executing a student script.
 
 ## Step-by-step instructions
 
@@ -35,7 +35,7 @@ brew --prefix bash
 "$(brew --prefix bash)/bin/bash" --version
 ```
 
-`/bin/bash` is Apple's system Bash (often version 3.2); the quoted command substitution constructs the Homebrew Bash path, then runs its `--version` option. Use `bash script.sh` to run a script with whichever `bash` your PATH resolves, or invoke the full path above to be explicit.
+`/bin/bash` is Apple's system Bash (often version 3.2); the quoted command substitution constructs the Homebrew Bash path, then runs its `--version` option. Bash can run a script by name, but script execution is introduced during the Bash lessons, not onboarding.
 
 Do not replace `/bin/bash`, change system protections, or change the default login shell merely for this workshop. If adding a Homebrew PATH entry, use the Homebrew shell environment instructions and understand that it changes command selection in that terminal.
 
@@ -54,11 +54,11 @@ shellcheck --version
 
 ## Practical scenarios and expected output
 
-`/bin/bash --version` may say GNU Bash 3.2.57. The Homebrew invocation should show a newer 5.x or later version. Exact versions change. If a script uses newer syntax, test it with the explicit Homebrew Bash path.
+`/bin/bash --version` may say GNU Bash 3.2.57. The Homebrew invocation should show a newer 5.x or later version. Exact versions change.
 
 ## Verification procedures
 
-Run both Bash version commands, `command -v bash`, and `shellcheck --version`. Record which Bash executable is selected. Then run `shellcheck --shell=bash your_script.sh` and execute the script with the intended Bash version.
+Run both Bash version commands, `command -v bash`, and `shellcheck --version`. Record which Bash executable is selected. Do not create or execute a student script during onboarding.
 
 ## Common errors
 
@@ -75,7 +75,7 @@ Compare `brew --prefix bash`, `command -v bash`, and both version outputs. Homeb
 
 - [ ] Homebrew Bash is installed and its version verified.
 - [ ] ShellCheck is installed and its version verified.
-- [ ] You can explain why `/bin/bash` may report 3.2.
+- [ ] You can explain why `/bin/bash` may report 3.2 without changing or executing a script.
 - [ ] System Bash remains untouched.
 
 ## Knowledge check

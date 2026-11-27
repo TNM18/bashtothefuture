@@ -1,80 +1,83 @@
-# Introduction to Git
+# Git Concepts for the Bash Workshop
 
 ## Introduction and learning objectives
 
-Git is a distributed version-control system. You will learn the difference between a working directory, staging area, and commit, and use basic commands to track workshop files.
+Git is a version-control system that records changes in a project. GitHub hosts Git repositories online and provides collaboration tools. Git and GitHub are taught progressively while you develop and maintain Bash scripts; they are not a separate course.
+
+This short reference explains the working tree, staging area, commits, repository history, and remotes. Repository installation is covered in the dedicated [repository setup guide](repository-setup.md).
 
 ## Why this matters
 
-Git records changes so you can review, explain, and recover work. GitHub hosts Git repositories online, but Git itself works locally and does not require an internet connection for every operation.
+When you begin Bash exercises, Git will help you track and share script changes. GitHub hosts your fork so you can access the same project from your personal computer and Linux lab. The personal computer is where you develop; Linux is where you validate and execute. The future workflow is personal computer → GitHub personal fork → Linux lab server. Students practice that workflow during Bash lessons, not during onboarding.
 
 ## Prerequisites
 
-Install Git using [macOS instructions](../macos/git-installation.md) or [Windows instructions](../windows/git-installation.md). Set your identity using [Git configuration](git-configuration.md).
+- Git installed using the [macOS](../macos/git-installation.md) or [Windows](../windows/git-installation.md) guide.
+- Git identity configured using [Git configuration](git-configuration.md).
+- Personal fork and local copies configured using [repository setup](repository-setup.md) and [Linux lab setup](../linux/ssh-configuration.md).
 
 ## Installation or configuration checklist
 
-- [ ] `git --version` prints a version.
-- [ ] `git config --global user.name` and `user.email` show your chosen commit identity.
-- [ ] You understand that `git status` reports local repository state.
+- [ ] I understand Git and GitHub are different tools/services.
+- [ ] I can explain a working tree, staging area, commit, history, and remote.
+- [ ] My personal and Linux repositories have the expected remote URLs.
 
 ## Step-by-step instructions
 
-In the terminal of your operating system, move into a practice directory, create a directory, and enter it:
-
-```sh
-mkdir git-practice
-cd git-practice
-git init
-```
-
-`mkdir` creates a directory; `cd` changes the current directory; `git init` initializes a repository in the current directory. Then create a file in VS Code, and run:
-
-```sh
-git status
-git add README.md
-git status
-git commit -m "Add practice readme"
-git log -1 --oneline
-```
-
-`git status` reports tracked and untracked changes. `git add README.md` stages that path for the next commit. `git commit -m` records staged changes, and `-m` supplies the commit message. `git log -1 --oneline` shows one latest commit in compact form; `-1` limits results and `--oneline` requests compact output.
+There is no standalone Git course or unrelated Git practice repository. During onboarding, Git is used only to prepare and verify repository configuration, as described in [repository setup](repository-setup.md). Staging, committing, sharing changes, branching, and merging are introduced progressively when they support Bash development in later lessons.
 
 ## Detailed command explanations
 
-Git's three basic areas are: working tree (files you edit), index/staging area (selected changes), and repository history (commits). A commit is a local snapshot with author metadata; it is not automatically sent to GitHub. `git push` sends commits to a configured remote; do not push private material.
+Git represents your work in three main areas:
+
+1. **Working tree:** the files you see and edit, such as a future Bash exercise open in VS Code.
+2. **Staging area:** a selection of changes prepared for a future commit. It allows related changes to be grouped.
+3. **Repository history:** the sequence of commits Git has recorded. A commit is a local checkpoint with content and metadata such as author, time, and message.
+
+A **remote** is another copy of a repository that Git can contact. In this workshop, `origin` identifies your personal fork and `upstream` identifies the instructor repository. Remote names are labels associated with URLs.
 
 ## Practical scenarios and expected output
 
-When you edit `README.md`, `git status` reports it as modified. After `git add`, it appears under changes to be committed. A successful commit prints a commit identifier and summary. Exact output and branch names vary.
+When you edit a Bash script during the workshop, the working tree contains your current edit. Lessons will introduce how Git records selected changes and how GitHub stores a remote copy. A successful transfer does not prove that a script passed Linux testing; that requires separate validation in the lab.
 
 ## Verification procedures
 
-Run `git status` and `git log -1 --oneline`. Verify that the practice file is committed and that no unexpected files are staged.
+From inside each cloned workshop repository, inspect its local state and configured remotes:
+
+```bash
+git status
+git remote -v
+```
+
+`git status` reports the current branch and local file state. `git remote -v` prints remote names with their fetch and push URLs; `-v` requests verbose output. Confirm that `origin` points to your fork and `upstream` to the instructor repository. These commands inspect configuration and do not send changes to either remote. See [repository setup](repository-setup.md) for environment configuration.
 
 ## Common errors
 
-- `Author identity unknown`: set `user.name` and `user.email` in [Git configuration](git-configuration.md).
-- `not a git repository`: use `cd` to enter the repository.
-- Nothing to commit: check `git status`; save or stage the intended file.
+- **`not a git repository`:** the terminal is not inside the clone. Use the repository setup guide to locate it.
+- **Unexpected remote URL:** stop and ask for help before any operation that could send or integrate changes.
+- **Git not found:** use the platform installation guide and open a new terminal.
+- **Unclear status:** do not guess; ask the instructor to explain the output before proceeding.
 
 ## Troubleshooting
 
-Use `git status` before destructive changes. Do not copy commands that reset, discard, or overwrite work unless you understand their effect. For Git-not-found errors, use your platform installation guide and reopen the terminal.
+Use the platform setup guide for installation issues and [repository setup](repository-setup.md) for fork/clone/remotes. Do not use commands that overwrite local or remote work to resolve an onboarding problem.
 
 ## Acceptance criteria
 
-- [ ] Git initializes a practice repository.
-- [ ] You can stage a file, commit it, and inspect its history.
-- [ ] You know that a local commit and a GitHub upload are separate operations.
+- [ ] I can explain Git versus GitHub.
+- [ ] I can describe the working tree, staging area, commit, and history.
+- [ ] I know `origin` identifies my fork and `upstream` identifies the instructor repository.
+- [ ] I understand Git commands will be introduced in Bash activities, not as a separate course.
+- [ ] I understand onboarding prepares the environment and that Git operations are practiced during Bash lessons.
 
 ## Knowledge check
 
-1. What does staging do?
-2. Does `git commit` by itself upload a commit to GitHub?
-3. Which command shows unstaged and staged changes?
+1. Which is the file area you edit: working tree, staging area, or repository history?
+2. Does a commit automatically upload changes to GitHub?
+3. What do `origin` and `upstream` refer to in this workshop?
+4. Where will Git commands be taught and practiced?
 
 ## Suggested Copilot learning prompts
 
-- “Explain the working tree, staging area, and commit using a notebook analogy.”
-- “Explain this `git status` output without recommending destructive commands.”
+- “Explain the working tree, staging area, and commit using a future Bash exercise as an example. Do not generate code.”
+- “Explain the difference between Git and GitHub without recommending commands that change a repository.”

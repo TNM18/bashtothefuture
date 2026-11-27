@@ -35,10 +35,10 @@ Close/reopen terminals. In **Git Bash**, run:
 bash --version
 shellcheck --version
 command -v shellcheck
-shellcheck --shell=bash my_script.sh
+shellcheck --shell=bash 00-getting-started/common/my_environment.sh
 ```
 
-`--version` displays tool versions; `command -v` prints the executable found through PATH; `--shell=bash` tells ShellCheck which shell syntax to analyze; `my_script.sh` is the input path. It analyzes but does not execute the script.
+`--version` displays tool versions; `command -v` prints the executable found through PATH; `--shell=bash` tells ShellCheck which shell syntax to analyze; the final argument is the existing workshop example file. ShellCheck analyzes it but does not execute it.
 
 To add a known installation folder to the Windows user PATH, use **Windows Settings → System → About → Advanced system settings → Environment Variables**. Add the actual directory containing `shellcheck.exe`, not the executable filename. Sign out/in or reopen terminals to refresh PATH. Ask an administrator if policy prevents changes.
 
@@ -50,11 +50,11 @@ CRLF is carriage-return plus line-feed; LF is line-feed only. A Bash shebang wit
 
 ## Practical scenarios and expected output
 
-`shellcheck --version` prints a version. A clean `shellcheck --shell=bash my_script.sh` generally prints nothing and exits 0. Findings include `SC####` codes. Run Bash scripts in Git Bash for local practice and on the Linux lab for target verification.
+`shellcheck --version` prints a version. A clean `shellcheck --shell=bash 00-getting-started/common/my_environment.sh` generally prints nothing and exits 0. Findings include `SC####` codes. Creating and running student scripts is introduced during the Bash lessons.
 
 ## Verification procedures
 
-**PowerShell:** `where.exe shellcheck` checks the Windows PATH. **Git Bash:** `command -v shellcheck`, `shellcheck --version`, `file my_script.sh` (if `file` is installed) can help identify line endings. In VS Code, the status bar shows `CRLF`/`LF`; select `LF` for shell scripts and save.
+**PowerShell:** `where.exe shellcheck` checks the Windows PATH. **Git Bash:** `command -v shellcheck` and `shellcheck --version` verify the analyzer. The `file` command can identify line endings in an existing file if installed. In VS Code, the status bar shows `CRLF`/`LF`; select `LF` for shell scripts and save.
 
 ## Common errors
 

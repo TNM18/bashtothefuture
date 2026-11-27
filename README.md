@@ -10,7 +10,7 @@ Welcome to Bash to the Future, a project-based workshop that teaches Bash script
 
 The primary objective is to teach you to design, write, test, and explain Bash scripts for Linux user administration, culminating in `poofuser.sh`, an employee offboarding automation tool.
 
-You will learn through a sequence of practical scripting exercises and a final project. Git and GitHub provide version control and collaboration; Copilot is an optional learning assistant. Neither substitutes for understanding, writing, testing, and explaining your Bash code.
+You will learn through a sequence of practical scripting exercises and a final project. Git and GitHub support version control and collaboration; Copilot Free is configured during required onboarding as a learning aid. Neither substitutes for understanding, writing, testing, and explaining your Bash code.
 
 ## Learning Objectives
 
@@ -23,7 +23,7 @@ By the end of this workshop, you should be able to:
 - Protect system and service accounts and apply least privilege to destructive operations.
 - Develop and test `poofuser.sh` for employee offboarding, including dry-run and archive verification.
 - Use Git branches, commits, and merges, and collaborate through GitHub pull requests.
-- Use Copilot thoughtfully as optional support while retaining ownership of the code.
+- Use Copilot thoughtfully as support while retaining ownership of the code.
 
 ## Technology Stack
 
@@ -34,13 +34,13 @@ By the end of this workshop, you should be able to:
 | Git | Version control |
 | GitHub | Source code management and collaboration |
 | Visual Studio Code | Code development |
-| GitHub Copilot Free | Optional AI-assisted learning |
+| GitHub Copilot Free | Required onboarding setup; learning support |
 | OpenSSH | Remote Linux access |
 | ShellCheck | Bash script analysis |
 
 ## Getting Started
 
-Students must configure both their personal computer and their assigned Linux lab environment. Complete both setups before starting the workshop.
+Students must configure both their personal computer and their assigned Linux lab environment. Complete both setups and the [final student readiness checklist](00-getting-started/software-checklist.md) before beginning Lesson 01.
 
 ### macOS Users
 
@@ -54,6 +54,10 @@ Follow the [Windows Setup Guide](00-getting-started/windows/README.md).
 
 Review the [Getting Started Guide](00-getting-started/README.md).
 
+**Set up your workshop repository:** follow the [Fork and Clone Setup Guide](00-getting-started/common/repository-setup.md) after configuring GitHub SSH authentication. You will work in your own fork, with the instructor repository configured as `upstream`.
+
+Complete the [Final Student Readiness Checklist](00-getting-started/software-checklist.md) before beginning Lesson 01. Onboarding prepares your environments; it does not ask you to write a Bash script or practice Git file operations.
+
 Complete these setup guides:
 
 - Personal computer: [general software checklist](00-getting-started/software-checklist.md), plus the matching [macOS](00-getting-started/macos/README.md) or [Windows](00-getting-started/windows/README.md) instructions above.
@@ -63,18 +67,19 @@ Required classroom setup:
 
 - A GitHub account.
 - Git installed on your computer.
+- A personal fork and local clone of the workshop repository.
 - Visual Studio Code.
 - Access to a Linux training environment.
 - An SSH client.
 
-GitHub Copilot Free is optional. It can support explanations and review, but all required classroom learning and assessments center on Bash scripting.
+Git and GitHub are taught progressively through practical Bash scripting activities, not as separate courses. The personal computer is the primary development environment; the Linux lab is the primary execution and testing environment. The development path is personal computer → GitHub personal fork → Linux lab server. Students will practice this workflow during Bash lessons, not during onboarding. GitHub Copilot Free supports development, explanations, and troubleshooting; students must understand and explain their own code. No paid subscription is required.
 
 ## Course Navigation
 
 | Section | Description |
 |---|---|
 | [00 - Getting Started](00-getting-started/) | Configure your development environment |
-| [01 - Lessons](01-lessons/) | Learn Bash, Git, and GitHub |
+| [01 - Lessons](01-lessons/) | Learn Bash scripting and use Git and GitHub in context |
 | [02 - Labs](02-labs/) | Complete guided technical activities |
 | [03 - Exercises](03-exercises/) | Practice independently |
 | [04 - Projects](04-projects/) | Build real-world automation scripts |
@@ -168,7 +173,7 @@ For each required classroom activity:
 
 ## AI-Assisted Learning
 
-GitHub Copilot is optional. It can support Bash learning, but it is not a substitute for instruction, hands-on scripting, or student reasoning.
+GitHub Copilot Free setup is required during onboarding, but a paid subscription is not. Copilot can support Bash learning; it is not a substitute for instruction, hands-on scripting, or student reasoning.
 
 Use AI to:
 

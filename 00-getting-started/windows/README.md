@@ -20,11 +20,11 @@ Windows 10/11 with internet access and permission to install software. WinGet (A
 - [ ] Complete [OpenSSH and SSH agent](ssh-configuration.md).
 - [ ] Install modern Bash through Git Bash and [ShellCheck](bash-installation.md).
 - [ ] Configure line endings in [Git configuration](../common/git-configuration.md).
-- [ ] Complete [GitHub and Copilot setup](../common/github-authentication.md) and [validation](../common/environment-validation.md).
+- [ ] Follow the [mandatory onboarding sequence](../README.md): Git configuration, GitHub account and SSH, repository fork/clone, VS Code configuration, required Copilot Free setup, Linux lab setup, then final readiness validation.
 
 ## Step-by-step instructions
 
-Follow each page in order. **PowerShell** commands are marked explicitly (Windows Terminal's PowerShell profile is suitable). **Git Bash** commands are marked explicitly and should be entered in Git Bash or the VS Code Git Bash terminal. Do not paste Bash syntax into PowerShell or PowerShell syntax into Git Bash.
+Complete the software guides first, then follow the numbered [onboarding sequence](../README.md). **PowerShell** commands are marked explicitly (Windows Terminal's PowerShell profile is suitable). **Git Bash** commands are marked explicitly and should be entered in Git Bash or the VS Code Git Bash terminal. Do not paste Bash syntax into PowerShell or PowerShell syntax into Git Bash.
 
 ## Detailed command explanations
 
@@ -54,6 +54,7 @@ Close and reopen terminals after PATH changes. Use the exact terminal label in e
 - [ ] Git Bash opens and runs Bash.
 - [ ] Git, VS Code CLI, OpenSSH, and ShellCheck are available.
 - [ ] GitHub authentication and lab SSH are tested separately.
+- [ ] The remaining onboarding sequence and final student readiness checklist are complete.
 - [ ] Shell scripts use LF in the repository.
 
 ## Knowledge check
