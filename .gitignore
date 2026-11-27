@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+
+# Logs and reports
+*.log
+reports/
+
+# Archives
+*.tar.gz
+*.tgz
+
+# Personal student workspace
+sandbox/

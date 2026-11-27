@@ -1,0 +1,80 @@
+# Linux Lab Environment Validation
+
+## Introduction and learning objectives
+
+Use the read-only validator to identify the operating system, check required packages and commands, distinguish optional components, and understand the readiness exit code.
+
+## Why this matters
+
+A consistent report helps students and administrators resolve setup gaps before class without automatically changing a managed server.
+
+## Prerequisites
+
+SSH into the assigned RHEL-compatible Linux 9 server. Check out or otherwise obtain the workshop repository. Do not execute DNF installation instructions on your Mac.
+
+## Installation or configuration checklist
+
+- [ ] Check OS with `cat /etc/os-release`.
+- [ ] Run validator from the repository root.
+- [ ] Review PASS, FAIL, and SKIP results.
+- [ ] Ask the administrator to remediate required failures.
+- [ ] Rerun after changes are confirmed.
+
+## Step-by-step instructions
+
+From the workshop repository root on the **Linux lab**, run:
+
+```bash
+bash 00-getting-started/linux/validate_linux.sh
+```
+
+`bash` launches the script in Bash; the following text is its relative path. The validator reads OS metadata, queries RPM package status, and checks whether commands are on PATH. It never calls DNF to install, never modifies configuration, and does not use sudo.
+
+To see the exit code immediately after it finishes:
+
+```bash
+printf 'Validator exit code: %s\n' "$?"
+```
+
+`$?` is Bash's most recent command exit status; `printf` formats it. Exit code `0` means all required checks passed. Nonzero means one or more required checks failed. Optional SKIP results do not fail readiness.
+
+## Detailed command explanations
+
+Required components include supported OS, Bash, Git, OpenSSH client, ShellCheck, and core command-line utilities. The validator checks required packages and commands separately. Optional utilities include server-only SSH service and convenience tools. Package names and command names may differ.
+
+## Practical scenarios and expected output
+
+Expected output consists of labeled rows such as `[PASS]`, `[FAIL]`, and `[SKIP]`, remediation hints for failed items, and a final readiness summary. A missing required package includes an example `sudo dnf install ...` command for an administrator; it is displayed, never executed.
+
+## Verification procedures
+
+Review the OS identified in the report, confirm required checks all PASS, and confirm the final exit code. Check sudo permissions separately with `sudo -l` if assigned; the script intentionally does not prompt or attempt privilege escalation.
+
+## Common errors
+
+- `No such file`: run from repository root or use the correct relative path.
+- `Permission denied`: invoke as `bash ...`; executable permission is not required.
+- unsupported distribution: contact instructor; do not assume compatibility.
+- required ShellCheck missing: ask administrator about approved package source.
+
+## Troubleshooting
+
+Rerun using `bash -x` only for local debugging after considering that tracing prints commands; do not share sensitive output. Send the final report and OS release (no passwords/keys) to the administrator. See [software installation](software-installation.md).
+
+## Acceptance criteria
+
+- [ ] Validator completes without installing or modifying anything.
+- [ ] Each required check is PASS, or its remediation has been sent to the administrator.
+- [ ] Optional SKIPs are identified as non-blocking.
+- [ ] Exit code matches the final readiness status.
+
+## Knowledge check
+
+1. What does exit code 0 mean?
+2. Does the validator install missing packages?
+3. Does an optional SKIP make the system unready?
+
+## Suggested Copilot learning prompts
+
+- “Summarize this validator report as required failures, optional skips, and next safe steps.”
+- “Explain why the validator checks RPM packages separately from commands.”
