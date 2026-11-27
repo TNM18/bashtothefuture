@@ -1,12 +1,27 @@
 # Final Student Readiness Checklist
 
-Complete this checklist before beginning Lesson 01. Onboarding prepares your personal computer and assigned Linux lab environment; it does not ask you to write, transfer, or execute a student-created Bash script or practice Git file operations. Git, GitHub, VS Code, and Copilot support Bash scripting, not a separate Git course.
+Complete this checklist before beginning Lesson 01. Onboarding prepares your personal workstation and assigned Linux lab environment; it does not ask you to write, transfer, or execute a student-created Bash script or practice Git file operations. Git, GitHub, VS Code, and Copilot support Bash scripting, not a separate Git course.
 
 Follow the steps in order. Setup instructions and troubleshooting are linked to the relevant guides. Never copy private SSH keys between systems or put passwords or access tokens in commands or repository URLs.
 
-## 1. Install required personal-computer software
+## Workstation and lab software requirements
 
-Choose [macOS setup](macos/README.md) or [Windows setup](windows/README.md).
+| Software or capability | Personal workstation (macOS, Windows, or supported Linux desktop) | Assigned Linux lab server |
+|---|---|---|
+| Bash | Required | Required |
+| Git | Required | Required |
+| ShellCheck | Required | Required |
+| GitHub authentication | Required | Required |
+| Workshop repository clone | Required | Required |
+| Visual Studio Code | Required | Not required |
+| GitHub Copilot Free | Required | Not required |
+| Graphical desktop environment | Required for VS Code | Not required |
+
+Students complete all workstation and lab requirements before Lesson 01. Onboarding verifies configuration only; script creation and Git file operations are practiced during the Bash lessons.
+
+## 1. Install required personal-workstation software
+
+Choose [macOS setup](macos/README.md), [Windows setup](windows/README.md), or [Linux workstation setup](linux/vscode-installation.md). Linux package and ShellCheck guidance is in [Linux software setup](linux/software-installation.md).
 
 - [ ] Bash is installed and its version verified.
 - [ ] Git is installed and its version verified.
@@ -14,6 +29,13 @@ Choose [macOS setup](macos/README.md) or [Windows setup](windows/README.md).
 - [ ] The `code` command-line launcher is available.
 - [ ] ShellCheck is installed and its version verified.
 - [ ] Shell scripts are configured to use LF line endings.
+
+On a Linux workstation, identify the OS and architecture before installing software:
+
+```bash
+cat /etc/os-release
+uname -m
+```
 
 In the platform's Bash-capable terminal, run:
 
@@ -23,9 +45,9 @@ git --version
 shellcheck --version
 ```
 
-In macOS Terminal or Windows PowerShell, also run `code --version`. Expected: each command prints version information. If a command is not found, use the matching platform guide, reopen the terminal after installation, and retry. On macOS, compare `/bin/bash` and Homebrew Bash using the [Bash installation guide](macos/bash-installation.md). On Windows, run Bash commands in Git Bash, not PowerShell.
+Also run `code --version` (and `command -v code` where available). Expected: each command prints a version or executable path. If a command is not found, use the matching platform guide, reopen the terminal after installation, and retry. On macOS, compare `/bin/bash` and Homebrew Bash using the [Bash installation guide](macos/bash-installation.md). On Windows, run Bash commands in Git Bash, not PowerShell. On Linux, only install software on a workstation you administer; ask the administrator about a managed machine.
 
-## 2. Configure Git on the personal computer
+## 2. Configure Git on the personal workstation
 
 Complete [Git configuration](common/git-configuration.md).
 
@@ -50,11 +72,11 @@ Follow [GitHub account setup](common/github-authentication.md).
 - [ ] I completed any account/email verification and enabled multifactor authentication if available.
 - [ ] I understand passwords, recovery codes, and authentication codes must not be shared.
 
-## 4. Configure personal-computer SSH authentication
+## 4. Configure personal-workstation SSH authentication
 
-Follow [macOS SSH setup](macos/ssh-configuration.md) or [Windows SSH setup](windows/ssh-configuration.md).
+Follow [macOS SSH setup](macos/ssh-configuration.md), [Windows SSH setup](windows/ssh-configuration.md), or [Linux workstation SSH setup](common/github-authentication.md#linux-workstation-ssh-setup).
 
-- [ ] I generated a new passphrase-protected SSH key on this personal computer.
+- [ ] I generated a new passphrase-protected SSH key on this personal workstation.
 - [ ] I registered only its public `.pub` key with GitHub.
 - [ ] I tested SSH authentication from the same terminal/agent that will use Git.
 
@@ -64,14 +86,14 @@ Run:
 ssh -T git@github.com
 ```
 
-Expected: GitHub's greeting identifies your account and says interactive shell access is unavailable. That message is normal. If authentication fails, check the key/agent and registration for this computer. Never copy a private key to Linux.
+Expected: GitHub's greeting identifies your account and says interactive shell access is unavailable. That message is normal. If authentication fails, check the key/agent and registration for this workstation. Never copy a private key to the lab or another machine.
 
 ## 5. Fork and clone the workshop repository
 
 Follow [repository setup](common/repository-setup.md).
 
 - [ ] I forked [the instructor repository](https://github.com/stratoma/bashtothefuture) to my GitHub account.
-- [ ] I cloned my personal fork onto my personal computer.
+- [ ] I cloned my personal fork onto my personal workstation.
 - [ ] `origin` points to my personal fork and `upstream` points to the instructor repository.
 - [ ] I know Session 1 exercise files go in `03-exercises/session-01/`, unless a lesson specifies another location.
 
@@ -89,11 +111,11 @@ SSH is preferred. HTTPS is supported with secure Git Credential Manager/browser 
 
 ## 6. Configure Visual Studio Code
 
-Follow [macOS VS Code setup](macos/vscode-installation.md) or [Windows VS Code setup](windows/vscode-installation.md).
+Follow [macOS VS Code setup](macos/vscode-installation.md), [Windows VS Code setup](windows/vscode-installation.md), or [Linux workstation VS Code setup](linux/vscode-installation.md).
 
 - [ ] I opened my local workshop clone in VS Code.
 - [ ] I can navigate the Explorer panel.
-- [ ] The integrated terminal is Bash on macOS or Git Bash on Windows.
+- [ ] The integrated terminal is Bash on macOS and Linux, or Git Bash on Windows.
 - [ ] I installed the recommended extensions.
 - [ ] VS Code saves shell scripts with LF endings.
 - [ ] ShellCheck works from the integrated terminal and the editor extension can lint an existing script.
@@ -125,7 +147,7 @@ Follow [Linux lab setup](linux/README.md), [Linux access](common/linux-access.md
 - [ ] I generated a separate Linux SSH key and registered only its public key with GitHub.
 - [ ] `ssh -T git@github.com` succeeds from Linux.
 - [ ] I cloned my existing personal fork to Linux and configured the correct `origin` and `upstream`.
-- [ ] I did not install VS Code or Copilot on Linux.
+- [ ] I did not install VS Code or Copilot on the assigned Linux lab server.
 
 On Linux, verify:
 
@@ -140,7 +162,7 @@ git config --get user.email
 ssh -T git@github.com
 ```
 
-Expected: the first two commands identify the assigned account and host; version commands print versions; Git config prints your selected identity; SSH greets your GitHub account. Each machine requires its own SSH key. Do not copy the personal computer's private key.
+Expected: the first two commands identify the assigned account and host; version commands print versions; Git config prints your selected identity; SSH greets your GitHub account. Each machine requires its own SSH key. Do not copy a private key between machines.
 
 If a required package is missing, give the error to the lab administrator. Do not install packages or change managed host settings yourself.
 
@@ -148,9 +170,9 @@ If a required package is missing, give the error to the lab administrator. Do no
 
 The development path used in the Bash lessons is:
 
-**Personal computer → GitHub personal fork → Linux lab server**
+**Personal workstation → GitHub personal fork → Linux lab server**
 
-- [ ] I understand that my personal computer is the primary development environment.
+- [ ] I understand that my personal workstation (macOS, Windows, or Linux desktop) is the primary development environment.
 - [ ] I understand that the Linux server is the primary validation and execution environment.
 - [ ] I understand that students practice transferring their work and the related Git operations during Bash lessons, not onboarding.
 
@@ -158,10 +180,10 @@ No Bash exercise file needs to be created for this checklist. You can begin Less
 
 ## 10. Validate both environments and begin Lesson 01
 
-Run the personal-computer checks above and the [Linux environment validator](linux/environment-validation.md). Confirm each required check passes or has an instructor/administrator-approved resolution.
+Run the personal-workstation checks above and the [Linux environment validator](linux/environment-validation.md). Confirm each required check passes or has an instructor/administrator-approved resolution.
 
-- [ ] Personal-computer Bash, Git, VS Code, ShellCheck, LF settings, Git identity, and GitHub authentication are verified.
-- [ ] Personal-computer fork, clone, `origin`, and `upstream` are verified.
+- [ ] Personal-workstation Bash, Git, VS Code, ShellCheck, LF settings, Git identity, and GitHub authentication are verified.
+- [ ] Personal-workstation fork, clone, `origin`, and `upstream` are verified.
 - [ ] Copilot Free setup and the explanation-only verification prompt are complete.
 - [ ] Linux access, supported OS, Bash, Git, ShellCheck, Git identity, separate GitHub key, clone, and remotes are verified.
 - [ ] I can begin Lesson 01 without creating or running a student Bash script during onboarding.
@@ -179,7 +201,7 @@ Run the personal-computer checks above and the [Linux environment validator](lin
 
 ## Final readiness sign-off
 
-- [ ] Required personal-computer setup in steps 1–7 is complete.
+- [ ] Required personal-workstation setup in steps 1–7 is complete.
 - [ ] Required Linux lab setup in step 8 is complete.
 - [ ] I understand the later workflow preview and that Git operations are practiced during Bash lessons.
 - [ ] I have not been asked to create, transfer, or execute a student-created Bash script during onboarding.

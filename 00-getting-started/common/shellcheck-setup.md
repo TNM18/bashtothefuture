@@ -10,13 +10,14 @@ Shell syntax can behave differently from what a beginner expects. ShellCheck cat
 
 ## Prerequisites
 
-Use the [macOS](../macos/bash-installation.md) or [Windows](../windows/bash-installation.md) installation guide. ShellCheck should also be installed on the Linux lab if approved by its administrator.
+Use the [macOS](../macos/bash-installation.md), [Windows](../windows/bash-installation.md), or [Linux installation guide](../linux/software-installation.md). On the assigned Linux lab, ShellCheck is required but students must ask the administrator to install or update packages.
 
 ## Installation or configuration checklist
 
 - [ ] Install the CLI using the appropriate platform guide/package manager.
+- [ ] On Linux, check configured DNF repositories first; use the official binary method only when appropriate and authorized.
 - [ ] Reopen the terminal after installation.
-- [ ] Verify `shellcheck --version`.
+- [ ] Verify both `command -v shellcheck` and `shellcheck --version`.
 - [ ] Run it against the existing workshop example file.
 
 ## Step-by-step instructions
@@ -48,12 +49,12 @@ Run `shellcheck 00-getting-started/common/my_environment.sh`. Diagnostics may va
 ## Verification procedures
 
 ```sh
-shellcheck --version
 command -v shellcheck
+shellcheck --version
 shellcheck --shell=bash 00-getting-started/common/my_environment.sh
 ```
 
-`--version` reports the installed version; `command -v` prints the executable location; the final command analyzes the script. On Windows, use Git Bash for this Bash-oriented example.
+`command -v shellcheck` prints the executable path selected through `PATH`. `shellcheck --version` must execute successfully and reports the installed version. These checks accept RPM-managed binaries and manually installed binaries, including binaries outside `/usr/bin`, as long as their directory is in `PATH`. The final command analyzes the script. On Windows, use Git Bash for this Bash-oriented example.
 
 ## Common errors
 

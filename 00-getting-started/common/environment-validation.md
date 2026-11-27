@@ -2,7 +2,7 @@
 
 ## Introduction and learning objectives
 
-Verify the tools and access needed for the workshop on both your personal computer and Linux lab. Distinguish a missing optional tool from a required failure.
+Verify the tools and access needed for the workshop on both your personal workstation and Linux lab. Distinguish a missing optional tool from a required failure.
 
 ## Why this matters
 
@@ -10,19 +10,19 @@ Early validation leaves time to solve account and administrator issues before cl
 
 ## Prerequisites
 
-Complete your [macOS](../macos/README.md) or [Windows](../windows/README.md) setup and obtain lab connection details. Follow [Linux validation](../linux/environment-validation.md) for the read-only lab script.
+Complete your [macOS](../macos/README.md), [Windows](../windows/README.md), or [Linux workstation](../linux/vscode-installation.md) setup and obtain lab connection details. Follow [Linux validation](../linux/environment-validation.md) for the read-only lab script.
 
 ## Installation or configuration checklist
 
 - [ ] Personal terminal can run Git, Bash, OpenSSH, and ShellCheck.
-- [ ] VS Code opens and can use the `code` command (where configured).
+- [ ] VS Code opens on the personal workstation and can use the `code` command (where configured).
 - [ ] GitHub SSH succeeds.
 - [ ] Linux lab SSH succeeds and remote identity/distribution are known.
 - [ ] Linux validator completes and required failures are addressed.
 
 ## Step-by-step instructions
 
-On the personal computer, in the platform's Bash-capable terminal:
+On the personal workstation, in the platform's Bash-capable terminal:
 
 ```sh
 git --version
@@ -35,6 +35,17 @@ ssh -T git@github.com
 ```
 
 Each `--version` asks for the installed program version. `git config --get key` prints the effective Git value. `ssh -V` prints OpenSSH version information (often to standard error). `ssh -T` tests GitHub authentication without requesting an interactive shell.
+
+On a Linux desktop workstation, also identify the distribution and architecture and verify the VS Code command:
+
+```bash
+cat /etc/os-release
+uname -m
+command -v code
+code --version
+```
+
+`cat /etc/os-release` identifies the distribution; `uname -m` prints the architecture; `command -v code` locates the VS Code launcher; and `code --version` prints its version. The workstation needs a supported graphical environment to launch the desktop editor. See [Linux software setup](../linux/software-installation.md) and [Linux VS Code setup](../linux/vscode-installation.md).
 
 On the lab host, after connecting, inspect:
 
@@ -52,7 +63,7 @@ These are verification commands, not installers. A version output confirms the c
 
 ## Practical scenarios and expected output
 
-If Git returns a version but `ssh -T` says public key denied, Git is installed while GitHub SSH is not yet configured. If the Linux validator marks optional ShellCheck as SKIP, ask whether it is available for the course; required validation results determine readiness.
+If Git returns a version but `ssh -T` says public key denied, Git is installed while GitHub SSH is not yet configured. ShellCheck is required: the lab validator reports a missing `shellcheck` command as a required failure, whether it was expected from a package or an approved manual binary installation.
 
 ## Verification procedures
 

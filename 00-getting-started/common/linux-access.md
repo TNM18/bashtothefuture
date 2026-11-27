@@ -2,7 +2,7 @@
 
 ## Introduction and learning objectives
 
-Connect from your macOS or Windows computer to the assigned RHEL-compatible Linux lab over OpenSSH. Learn what information to request and how to verify the remote session.
+Connect from your macOS, Windows, or Linux workstation to the assigned RHEL-compatible Linux lab over OpenSSH. Learn what information to request and how to verify the remote session.
 
 ## Why this matters
 
@@ -10,7 +10,7 @@ The lab provides the Linux environment used by the workshop. Connecting with SSH
 
 ## Prerequisites
 
-Ask the instructor for the exact hostname, username, port if nonstandard, network/VPN requirements, and approved authentication method. OpenSSH must be installed locally; use the [macOS guide](../macos/ssh-configuration.md) or [Windows guide](../windows/ssh-configuration.md).
+Ask the instructor for the exact hostname, username, port if nonstandard, network/VPN requirements, and approved authentication method. OpenSSH must be installed locally; use the [macOS guide](../macos/ssh-configuration.md), [Windows guide](../windows/ssh-configuration.md), or [Linux workstation setup](../linux/software-installation.md).
 
 ## Installation or configuration checklist
 
@@ -22,7 +22,7 @@ Ask the instructor for the exact hostname, username, port if nonstandard, networ
 
 ## Step-by-step instructions
 
-In the terminal specified for your system (macOS Terminal, Windows PowerShell, or Git Bash), run:
+In the terminal specified for your system (macOS Terminal, Windows PowerShell or Git Bash, or a Linux workstation terminal), run:
 
 ```sh
 ssh student@lab.example.edu

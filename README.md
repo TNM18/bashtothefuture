@@ -40,7 +40,7 @@ By the end of this workshop, you should be able to:
 
 ## Getting Started
 
-Students must configure both their personal computer and their assigned Linux lab environment. Complete both setups and the [final student readiness checklist](00-getting-started/software-checklist.md) before beginning Lesson 01.
+Students must configure a personal workstation (macOS, Windows, or a supported Linux desktop) and their assigned Linux lab environment. Complete both setups and the [final student readiness checklist](00-getting-started/software-checklist.md) before beginning Lesson 01. VS Code and Copilot are required on the workstation, not on the lab server.
 
 ### macOS Users
 
@@ -49,6 +49,10 @@ Follow the [macOS Setup Guide](00-getting-started/macos/README.md).
 ### Windows Users
 
 Follow the [Windows Setup Guide](00-getting-started/windows/README.md).
+
+### Linux Desktop Workstation Users
+
+Follow [Linux software setup](00-getting-started/linux/software-installation.md), [Linux VS Code installation and configuration](00-getting-started/linux/vscode-installation.md), and the [Linux workstation SSH instructions](00-getting-started/common/github-authentication.md#linux-workstation-ssh-setup). These instructions require a supported graphical desktop for VS Code; they are not instructions to install a desktop environment on the assigned lab server.
 
 ### All Students
 
@@ -60,7 +64,7 @@ Complete the [Final Student Readiness Checklist](00-getting-started/software-che
 
 Complete these setup guides:
 
-- Personal computer: [general software checklist](00-getting-started/software-checklist.md), plus the matching [macOS](00-getting-started/macos/README.md) or [Windows](00-getting-started/windows/README.md) instructions above.
+- Personal workstation: [general software checklist](00-getting-started/software-checklist.md), plus the matching [macOS](00-getting-started/macos/README.md), [Windows](00-getting-started/windows/README.md), or [Linux desktop](00-getting-started/linux/vscode-installation.md) instructions above.
 - Linux lab: [Linux lab setup guide](00-getting-started/linux/README.md) and [Linux software checklist](00-getting-started/linux/software-checklist.md).
 
 Required classroom setup:
@@ -72,7 +76,7 @@ Required classroom setup:
 - Access to a Linux training environment.
 - An SSH client.
 
-Git and GitHub are taught progressively through practical Bash scripting activities, not as separate courses. The personal computer is the primary development environment; the Linux lab is the primary execution and testing environment. The development path is personal computer → GitHub personal fork → Linux lab server. Students will practice this workflow during Bash lessons, not during onboarding. GitHub Copilot Free supports development, explanations, and troubleshooting; students must understand and explain their own code. No paid subscription is required.
+Git and GitHub are taught progressively through practical Bash scripting activities, not as separate courses. The personal workstation is the primary development environment; the Linux lab is the primary execution and testing environment. The development path is personal workstation → GitHub personal fork → Linux lab server. Students will practice this workflow during Bash lessons, not during onboarding. GitHub Copilot Free supports development, explanations, and troubleshooting; students must understand and explain their own code. No paid subscription is required.
 
 ## Course Navigation
 

@@ -13,7 +13,7 @@ Copilot can rephrase concepts and help interpret errors while you learn Bash. It
 ## Prerequisites
 
 - A GitHub account and internet access.
-- Visual Studio Code installed using the [macOS](../macos/vscode-installation.md) or [Windows](../windows/vscode-installation.md) guide.
+- Visual Studio Code installed using the [macOS](../macos/vscode-installation.md), [Windows](../windows/vscode-installation.md), or [Linux workstation](../linux/vscode-installation.md) guide.
 - The GitHub Copilot and GitHub Copilot Chat extensions installed from the VS Code workspace recommendations or the Extensions view.
 - No paid AI subscription is required or expected.
 
@@ -44,7 +44,7 @@ Do not share authorization codes, passwords, private keys, or recovery codes. If
 
 ### 3. Enable Copilot and Copilot Chat
 
-Open the Extensions view (`Cmd+Shift+X` on macOS, `Ctrl+Shift+X` on Windows), search for **GitHub Copilot** and **GitHub Copilot Chat**, and verify GitHub is the publisher. Install or enable both if they are not already active. Workspace recommendations may also offer these extensions.
+Open the Extensions view (`Cmd+Shift+X` on macOS; `Ctrl+Shift+X` on Windows and Linux), search for **GitHub Copilot** and **GitHub Copilot Chat**, and verify GitHub is the publisher. Install or enable both if they are not already active. Workspace recommendations may also offer these extensions.
 
 If VS Code requests a reload, reload the window. Copilot and Chat controls can move between the Activity Bar, title bar, and command palette across VS Code versions. Search the Command Palette for **Copilot Chat: Open Chat** or **Chat: Open Chat** if the icon is not visible.
 
@@ -78,7 +78,7 @@ When editing a file, Copilot may display a gray inline completion. Press **Tab**
 
 ## Detailed command explanations
 
-No terminal commands are required for Copilot setup. Keyboard shortcuts: `Cmd` means the Command key on macOS; `Ctrl` means Control on Windows; `Shift` means hold Shift while pressing the other key; `X` is the letter X. Menu names and shortcut mappings can differ by VS Code version or keymap.
+No terminal commands are required for Copilot setup. Keyboard shortcuts: `Cmd` means the Command key on macOS; `Ctrl` means Control on Windows and Linux; `Shift` means hold Shift while pressing the other key; `X` is the letter X. Menu names and shortcut mappings can differ by VS Code version or keymap.
 
 ## Practical scenarios and expected output
 

@@ -5,6 +5,15 @@
 
 set -u
 
+current_os=$(uname -s)
+
+if [[ "$current_os" != "Linux" ]]; then
+    printf '[ERROR] This validation script requires Linux.\n' >&2
+    printf 'Detected operating system: %s\n' "$current_os" >&2
+    printf 'Connect to your assigned Linux lab server and try again.\n' >&2
+    exit 1
+fi
+
 required_pass=0
 required_fail=0
 optional_pass=0
@@ -79,6 +88,25 @@ check_command() {
     fi
 }
 
+check_shellcheck() {
+    local shellcheck_path
+    local shellcheck_version
+
+    if shellcheck_path=$(command -v shellcheck); then
+        if shellcheck_version=$(shellcheck --version 2>&1); then
+            pass_check REQUIRED 'ShellCheck is available and executes successfully'
+            printf 'ShellCheck path: %s\n' "$shellcheck_path"
+            printf '%s\n' "$shellcheck_version"
+        else
+            fail_required 'ShellCheck was found but could not execute' \
+                'Ask the lab administrator to repair or install ShellCheck using an approved package or official binary source.'
+        fi
+    else
+        fail_required 'ShellCheck is not available in PATH' \
+            'Ask the lab administrator to install ShellCheck using an approved package or official binary source.'
+    fi
+}
+
 printf '%s\n' '========================================' \
     'BASH TO THE FUTURE - LINUX READINESS' \
     'Read-only checks; no packages or settings will be changed.' \
@@ -118,7 +146,6 @@ printf '\n%s\n' '--- Required RPM packages ---'
 check_package REQUIRED bash
 check_package REQUIRED git
 check_package REQUIRED openssh-clients
-check_package REQUIRED ShellCheck
 check_package REQUIRED coreutils
 check_package REQUIRED findutils
 check_package REQUIRED grep
@@ -135,7 +162,7 @@ check_command REQUIRED bash bash
 check_command REQUIRED git git
 check_command REQUIRED ssh openssh-clients
 check_command REQUIRED ssh-keygen openssh-clients
-check_command REQUIRED shellcheck ShellCheck
+check_shellcheck
 check_command REQUIRED id coreutils
 check_command REQUIRED uname coreutils
 check_command REQUIRED date coreutils

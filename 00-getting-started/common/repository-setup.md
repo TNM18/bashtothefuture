@@ -1,12 +1,12 @@
 # Workshop Repository Setup
 
-This guide prepares the workshop repository on your personal computer and assigned Linux server. It does not ask you to create a Bash script or practice Git file operations. Those activities are introduced during the Bash lessons.
+This guide prepares the workshop repository on your personal workstation (macOS, Windows, or Linux desktop) and assigned Linux server. It does not ask you to create a Bash script or practice Git file operations. Those activities are introduced during the Bash lessons.
 
 ## Repository, fork, and clone
 
 - The **instructor repository** is the original course repository: [stratoma/bashtothefuture](https://github.com/stratoma/bashtothefuture).
 - A **fork** is your GitHub-owned copy of that repository. You will use your own fork, not the instructor's repository, as your personal remote.
-- A **clone** is a local copy of a repository on a computer. You will have a clone on your personal computer and a separate clone on your assigned Linux server.
+- A **clone** is a local copy of a repository on a computer. You will have a clone on your personal workstation and a separate clone on your assigned Linux server.
 - A **working directory** is the folder containing the local clone. Git commands run from within this folder can inspect that clone.
 - A **commit** is a named snapshot of repository changes. Commit creation and other file operations are taught later in the workshop; no commit is required for onboarding.
 
@@ -22,9 +22,9 @@ Replace `YOUR_USERNAME` with your GitHub username. It is a placeholder, not a li
 
 If GitHub does not offer a fork option or reports an access/visibility restriction, contact the instructor rather than creating a different repository.
 
-## Clone your fork on your personal computer
+## Clone your fork on your personal workstation
 
-Use the Terminal on macOS or Git Bash on Windows. The commands below assume SSH cloning; replace `YOUR_USERNAME` with the username that owns your fork.
+Use the Terminal on macOS, Git Bash on Windows, or a terminal on your Linux workstation. The commands below assume SSH cloning; replace `YOUR_USERNAME` with the username that owns your fork.
 
 ```bash
 git clone git@github.com:YOUR_USERNAME/bashtothefuture.git
@@ -58,7 +58,7 @@ Open the clone in Visual Studio Code after installing its command-line launcher:
 code .
 ```
 
-`code` starts Visual Studio Code. The single dot `.` means the current directory, so VS Code opens this cloned repository. If the `code` command is unavailable, follow the platform-specific instructions in [macOS VS Code setup](../macos/vscode-installation.md) or [Windows VS Code setup](../windows/vscode-installation.md).
+`code` starts Visual Studio Code. The single dot `.` means the current directory, so VS Code opens this cloned repository. If the `code` command is unavailable, follow the platform-specific instructions in [macOS VS Code setup](../macos/vscode-installation.md), [Windows VS Code setup](../windows/vscode-installation.md), or [Linux workstation VS Code setup](../linux/vscode-installation.md).
 
 ## Configure the instructor repository as upstream
 
@@ -97,7 +97,7 @@ git remote -v
 git branch --show-current
 ```
 
-Do not install Visual Studio Code or GitHub Copilot on the Linux server. The server is the workshop's Linux validation and execution environment; the personal computer is the primary development environment.
+Do not install Visual Studio Code or GitHub Copilot on the Linux server. The server is the workshop's Linux validation and execution environment; the personal workstation is the primary development environment.
 
 ## Workshop exercise location
 
@@ -107,7 +107,7 @@ When lessons introduce exercises, use the path specified by the lesson. Session 
 
 The later workshop development path is:
 
-**Personal computer → GitHub personal fork → Linux lab server**
+**Personal workstation → GitHub personal fork → Linux lab server**
 
 Students will practice developing locally, using Git to share their work through their fork, and validating Bash scripts on Linux during the Bash lessons. Onboarding only prepares and verifies the required environments.
 

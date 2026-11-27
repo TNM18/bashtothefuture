@@ -26,7 +26,7 @@ Assigned account and hostname from the instructor. Connect using [Linux lab acce
 - [ ] `bash` package and `bash` command.
 - [ ] `git` package and `git` command.
 - [ ] `openssh-clients` package (`ssh`, `ssh-keygen` commands).
-- [ ] `ShellCheck` package and `shellcheck` command.
+- [ ] `command -v shellcheck` prints the executable path and `shellcheck --version` executes successfully. RPM-based and manual binary installations are both accepted; students must not install software on the managed lab server.
 - [ ] `coreutils` (`id`, `uname`, `date`), `findutils` (`find`), `grep`, `sed`, and `gawk` (`awk`).
 - [ ] `sudo`, `procps-ng` (`ps`), `util-linux` (`findmnt`), `tar`, and `gzip`.
 
@@ -53,7 +53,7 @@ On the remote Linux server, inspect `/etc/os-release`, then run the non-installi
 
 ## Practical scenarios and expected output
 
-Required checks should be PASS. An absent optional `tree` or `vim` should be SKIP, not a required readiness failure. `openssh-server` is optional on student clients because lab access uses the client command `ssh`.
+Required checks should be PASS. An absent optional `tree` or `vim` should be SKIP, not a required readiness failure. `openssh-server` is optional on student clients because lab access uses the client command `ssh`. The validator locates ShellCheck with `command -v shellcheck`, then requires `shellcheck --version` to succeed. It does not check RPM ownership or require a specific installation directory; any working executable in `PATH` is accepted.
 
 ## Verification procedures
 
@@ -62,7 +62,8 @@ Use the provided `validate_linux.sh`, review each status, and confirm the final 
 ## Common errors
 
 - RPM query says not installed: check the exact package name and ask the administrator.
-- ShellCheck missing: it may require an approved extra repository; do not enable one yourself.
+- `command -v shellcheck` fails: the executable is missing from `PATH`; ask the administrator to install or expose an approved binary.
+- `shellcheck --version` fails: ShellCheck is found but cannot execute; ask the administrator to repair or reinstall it using an approved method.
 - `sudo -l` says not permitted: report the assigned account issue.
 
 ## Troubleshooting

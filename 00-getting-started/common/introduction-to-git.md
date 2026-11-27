@@ -8,11 +8,11 @@ This short reference explains the working tree, staging area, commits, repositor
 
 ## Why this matters
 
-When you begin Bash exercises, Git will help you track and share script changes. GitHub hosts your fork so you can access the same project from your personal computer and Linux lab. The personal computer is where you develop; Linux is where you validate and execute. The future workflow is personal computer → GitHub personal fork → Linux lab server. Students practice that workflow during Bash lessons, not during onboarding.
+When you begin Bash exercises, Git will help you track and share script changes. GitHub hosts your fork so you can access the same project from your personal workstation and Linux lab. The workstation is where you develop; Linux is where you validate and execute. The future workflow is personal workstation → GitHub personal fork → Linux lab server. Students practice that workflow during Bash lessons, not during onboarding.
 
 ## Prerequisites
 
-- Git installed using the [macOS](../macos/git-installation.md) or [Windows](../windows/git-installation.md) guide.
+- Git installed using the [macOS](../macos/git-installation.md), [Windows](../windows/git-installation.md), or [Linux software setup](../linux/software-installation.md) guide.
 - Git identity configured using [Git configuration](git-configuration.md).
 - Personal fork and local copies configured using [repository setup](repository-setup.md) and [Linux lab setup](../linux/ssh-configuration.md).
 

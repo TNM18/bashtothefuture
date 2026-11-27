@@ -2,7 +2,7 @@
 
 ## Introduction and learning objectives
 
-Prepare and validate the assigned RHEL 9, Rocky Linux 9, or AlmaLinux 9 lab server. Identify the distribution, verify packages and commands, check SSH and sudo access, and report missing items safely.
+Prepare and validate the assigned RHEL 9, Rocky Linux 9, or AlmaLinux 9 lab server. This guide is specifically for the managed lab server; Linux desktop workstation setup is in the [workstation VS Code guide](vscode-installation.md) and [Linux software setup](software-installation.md). Identify the distribution, verify packages and commands, check SSH and sudo access, and report missing items safely.
 
 ## Why this matters
 
@@ -31,7 +31,7 @@ An assigned lab account and server details from the instructor. These instructio
 5. From Linux, verify GitHub SSH, clone your existing personal fork, add the instructor repository as `upstream`, and verify both remote URLs using the [repository setup guide](../common/repository-setup.md).
 6. Run `bash 00-getting-started/linux/validate_linux.sh` from the repository root and ask the administrator to resolve required failures. Never modify managed server settings.
 
-Do not install Visual Studio Code or GitHub Copilot on the Linux server. Never copy a private SSH key from your personal computer to the lab or between any systems.
+Do not install Visual Studio Code or GitHub Copilot on the Linux server, and do not require a graphical desktop there. Never copy a private SSH key from your personal computer or Linux workstation to the lab or between any systems.
 
 ## Detailed command explanations
 
