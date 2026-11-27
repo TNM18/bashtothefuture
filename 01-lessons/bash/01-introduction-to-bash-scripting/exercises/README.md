@@ -1,8 +1,8 @@
 # Student Exercise: `system_report.sh`
 
-**Type:** Required classroom exercise for Lesson 01  
-**Environment:** Assigned RHEL-compatible Linux lab  
-**Submission path:** `03-exercises/session-01/system_report.sh`  
+**Type:** Required classroom exercise for Lesson 01
+**Environment:** Assigned RHEL-compatible Linux lab
+**Submission path:** `03-exercises/session-01/system_report.sh`
 **Safety:** Read-only; the script must not change system state
 
 ## Real-world scenario
